@@ -29,6 +29,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Lets the Liquid Glass build install next to the original DroidFish
+            applicationIdSuffix ".glass"
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
