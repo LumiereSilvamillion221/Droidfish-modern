@@ -48,7 +48,12 @@ public class MoveListView extends View {
         super(context, attrs);
         textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         textPaint.density = getResources().getDisplayMetrics().density;
-        defaultTypeface = Typeface.create("monospace", Typeface.NORMAL);
+        Typeface inter = null;
+        try {
+            inter = androidx.core.content.res.ResourcesCompat.getFont(context, org.petero.droidfish.R.font.inter_medium);
+        } catch (Exception ignore) {
+        }
+        defaultTypeface = inter != null ? inter : Typeface.create("monospace", Typeface.NORMAL);
         textPaint.setTypeface(defaultTypeface);
     }
 

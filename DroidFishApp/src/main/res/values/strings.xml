@@ -102,6 +102,7 @@ If you are running on battery power, it is recommended that you change settings 
     <string name="colortheme_scid_default">Scid Default</string>
     <string name="colortheme_scid_brown">Scid Brown</string>
     <string name="colortheme_scid_green">Scid Green</string>
+    <string name="colortheme_liquid_glass">Liquid Glass</string>
     <string name="select_game_mode">Select Game Mode</string>
     <string name="edit_replay_game">Edit/re-play Game</string>
     <string name="analysis_mode">Analysis Mode</string>

@@ -63,7 +63,7 @@ public class ColorTheme {
     };
     private static final String prefPrefix = "color_";
 
-    private final static int defaultTheme = 2;
+    private final static int defaultTheme = 7;
     final static int[] themeNames = {
         R.string.colortheme_original,
         R.string.colortheme_xboard,
@@ -71,7 +71,8 @@ public class ColorTheme {
         R.string.colortheme_grey,
         R.string.colortheme_scid_default,
         R.string.colortheme_scid_brown,
-        R.string.colortheme_scid_green
+        R.string.colortheme_scid_green,
+        R.string.colortheme_liquid_glass
     };
     private final static String[][] themeColors = {
     { // Original
@@ -108,6 +109,11 @@ public class ColorTheme {
         "#FF769656", "#FFEEEED2", "#FFFF0000", "#FF000000", "#FFFFFFFF", "#FF666666",
         "#A01F1FFF", "#A0FF1F1F", "#501F1FFF", "#50FF1F1F", "#371F1FFF", "#3CFF1F1F", "#1E1F1FFF", "#28FF1F1F",
         "#FFFF0000", "#FF808080", "#FFC0C000", "#FFDEE3CE", "#FF183C21"
+    },
+    { // Liquid Glass
+        "#FF5A6B8E", "#FFD5DDF0", "#FF0A84FF", "#FF1C1C1E", "#FFF5F5F7", "#FF30D158",
+        "#A00A84FF", "#A0FF9F0A", "#500A84FF", "#50FF9F0A", "#370A84FF", "#3CFF9F0A", "#1E0A84FF", "#28FF9F0A",
+        "#FFEBEBF5", "#FF98989D", "#FFFFD60A", "#FFF5F5F7", "#FF07080F"
     }
     };
 

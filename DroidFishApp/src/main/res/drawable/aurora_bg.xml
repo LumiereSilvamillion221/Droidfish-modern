@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deep night base with soft colour "blobs" that the glass panels refract. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#FF07080F" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:type="radial" android:centerX="0.08" android:centerY="0.04"
+                android:gradientRadius="110%" android:startColor="#775E5CE6" android:endColor="#005E5CE6" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:type="radial" android:centerX="0.98" android:centerY="0.97"
+                android:gradientRadius="105%" android:startColor="#6640C8E0" android:endColor="#0040C8E0" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:type="radial" android:centerX="0.02" android:centerY="0.62"
+                android:gradientRadius="80%" android:startColor="#44FF375F" android:endColor="#00FF375F" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:type="radial" android:centerX="0.95" android:centerY="0.3"
+                android:gradientRadius="70%" android:startColor="#330A84FF" android:endColor="#000A84FF" />
+        </shape>
+    </item>
+</layer-list>

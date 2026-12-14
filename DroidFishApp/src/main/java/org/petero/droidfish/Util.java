@@ -96,24 +96,25 @@ public final class Util {
     public static void overrideViewAttribs(final View v) {
         if (v == null)
             return;
+        // Liquid Glass: panels are translucent and the aurora backdrop shows through,
+        // so views are made transparent instead of being filled with the theme background.
         final int bg = ColorTheme.instance().getColor(ColorTheme.GENERAL_BACKGROUND);
         Object tag = v.getTag();
+        final boolean glassContainer = "glass".equals(tag) || "aurora".equals(tag);
         final boolean excludedItems = v instanceof Button ||
                                       ((v instanceof EditText) && !(v instanceof MoveListView)) ||
                                       v instanceof ImageButton ||
                                       "title".equals(tag);
-        if (!excludedItems) {
-            int c = bg;
+        if (!excludedItems && !glassContainer) {
             if ("thinking".equals(tag)) {
-                float[] hsv = new float[3];
-                Color.colorToHSV(c, hsv);
-                hsv[2] += hsv[2] > 0.5f ? -0.1f : 0.1f;
-                c = Color.HSVToColor(Color.alpha(c), hsv);
+                // Slightly lighter inset well for the engine output
+                v.setBackgroundColor(Color.argb(0x1C, 0xFF, 0xFF, 0xFF));
+            } else {
+                v.setBackgroundColor(Color.TRANSPARENT);
             }
-            v.setBackgroundColor(c);
         }
         if (v instanceof ListView)
-            ((ListView) v).setCacheColorHint(bg);
+            ((ListView) v).setCacheColorHint(Color.TRANSPARENT);
         if (v instanceof ViewGroup) {
             ViewGroup vg = (ViewGroup) v;
             for (int i = 0; i < vg.getChildCount(); i++) {

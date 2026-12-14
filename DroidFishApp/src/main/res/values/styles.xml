@@ -1,13 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="AppTheme" parent="Theme.AppCompat">
-        <item name="colorPrimary">#000000</item>
-        <item name="colorPrimaryDark">#000000</item>
+    <style name="GlassBase" parent="Theme.AppCompat">
+        <item name="colorPrimary">@color/glass_bg</item>
+        <item name="colorPrimaryDark">@color/glass_bg</item>
+        <item name="colorAccent">@color/glass_accent</item>
+        <item name="android:colorAccent">@color/glass_accent</item>
+        <item name="android:windowBackground">@drawable/aurora_bg</item>
+        <item name="android:statusBarColor">@color/glass_bg</item>
+        <item name="android:navigationBarColor">@color/glass_bg</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:alertDialogTheme">@style/GlassAlertDialog</item>
+        <item name="alertDialogTheme">@style/GlassAlertDialog</item>
+        <item name="android:dialogTheme">@style/GlassAlertDialog</item>
     </style>
 
-    <style name="MainActivityTheme" parent="Theme.AppCompat.NoActionBar">
-        <item name="colorPrimary">#000000</item>
-        <item name="colorPrimaryDark">#000000</item>
+    <style name="AppTheme" parent="GlassBase" />
+
+    <style name="MainActivityTheme" parent="GlassBase">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <!-- iOS-style frosted dialog. -->
+    <style name="GlassAlertDialogBase" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/glass_dialog_bg</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.45</item>
+        <item name="android:colorAccent">@color/glass_accent</item>
+        <item name="android:textColorPrimary">@color/glass_label</item>
+        <item name="android:textColorSecondary">@color/glass_label_secondary</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:buttonBarButtonStyle">@style/GlassDialogButton</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/GlassDialogButton</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/GlassDialogButton</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/GlassDialogButton</item>
+    </style>
+    <style name="GlassAlertDialog" parent="GlassAlertDialogBase" />
+
+    <style name="GlassDialogButton" parent="android:Widget.Material.Button.Borderless">
+        <item name="android:textColor">@color/glass_accent</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <!-- Title-bar text -->
+    <style name="GlassClock">
+        <item name="android:textColor">@color/glass_label</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFeatureSettings">"tnum"</item>
+        <item name="android:singleLine">true</item>
+    </style>
+    <style name="GlassSubtitle">
+        <item name="android:textColor">@color/glass_label_secondary</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+    </style>
+    <style name="GlassMono">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:fontFeatureSettings">"tnum"</item>
     </style>
 </resources>
