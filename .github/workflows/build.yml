@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -31,3 +34,14 @@ jobs:
         with:
           name: DroidFish-Modern-debug
           path: DroidFishApp/build/outputs/apk/debug/*.apk
+
+      - name: Publish APK to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp DroidFishApp/build/outputs/apk/debug/*.apk DroidFish-Modern.apk
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest DroidFish-Modern.apk \
+            --title "DroidFish Modern (latest build)" \
+            --notes "Liquid Glass build of DroidFish. Download DroidFish-Modern.apk and install it (it installs next to the original DroidFish)." \
+            --target "${{ github.sha }}"
