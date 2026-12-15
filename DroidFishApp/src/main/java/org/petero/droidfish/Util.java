@@ -105,6 +105,16 @@ public final class Util {
                                       ((v instanceof EditText) && !(v instanceof MoveListView)) ||
                                       v instanceof ImageButton ||
                                       "title".equals(tag);
+        if ("aurora".equals(tag)) {
+            ColorTheme ct = ColorTheme.instance();
+            int bgc = ct.getColor(ColorTheme.GENERAL_BACKGROUND);
+            double lum = (0.299 * Color.red(bgc) + 0.587 * Color.green(bgc) + 0.114 * Color.blue(bgc)) / 255.0;
+            if (lum < 0.08) // glass / neon themes: aurora tinted with the theme colours
+                v.setBackground(new AuroraDrawable(ct.getColor(ColorTheme.SELECTED_SQUARE),
+                                                   ct.getColor(ColorTheme.ARROW_1)));
+            else
+                v.setBackgroundColor(bgc);
+        }
         if (!excludedItems && !glassContainer) {
             if ("thinking".equals(tag)) {
                 // Slightly lighter inset well for the engine output

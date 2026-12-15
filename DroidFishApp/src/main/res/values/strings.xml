@@ -103,6 +103,11 @@ If you are running on battery power, it is recommended that you change settings 
     <string name="colortheme_scid_brown">Scid Brown</string>
     <string name="colortheme_scid_green">Scid Green</string>
     <string name="colortheme_liquid_glass">Liquid Glass</string>
+    <string name="colortheme_neon_blue">Neon Blue</string>
+    <string name="colortheme_neon_red">Neon Red</string>
+    <string name="colortheme_neon_green">Neon Green</string>
+    <string name="prefs_viewPieceGlass_title">Glass pieces</string>
+    <string name="prefs_viewPieceGlass_summary">Glossy glass pieces with a coloured glow</string>
     <string name="select_game_mode">Select Game Mode</string>
     <string name="edit_replay_game">Edit/re-play Game</string>
     <string name="analysis_mode">Analysis Mode</string>

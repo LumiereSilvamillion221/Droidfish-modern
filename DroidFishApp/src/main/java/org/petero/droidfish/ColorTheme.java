@@ -72,7 +72,10 @@ public class ColorTheme {
         R.string.colortheme_scid_default,
         R.string.colortheme_scid_brown,
         R.string.colortheme_scid_green,
-        R.string.colortheme_liquid_glass
+        R.string.colortheme_liquid_glass,
+        R.string.colortheme_neon_blue,
+        R.string.colortheme_neon_red,
+        R.string.colortheme_neon_green
     };
     private final static String[][] themeColors = {
     { // Original
@@ -111,9 +114,24 @@ public class ColorTheme {
         "#FFFF0000", "#FF808080", "#FFC0C000", "#FFDEE3CE", "#FF183C21"
     },
     { // Liquid Glass
-        "#FF5A6B8E", "#FFD5DDF0", "#FF0A84FF", "#FF1C1C1E", "#FFF5F5F7", "#FF30D158",
-        "#A00A84FF", "#A0FF9F0A", "#500A84FF", "#50FF9F0A", "#370A84FF", "#3CFF9F0A", "#1E0A84FF", "#28FF9F0A",
+        "#FF5A6B8E", "#FFD5DDF0", "#FF0A84FF", "#D61C1C1E", "#EEF5F5F7", "#FF30D158",
+        "#A00A84FF", "#A030D0C6", "#500A84FF", "#5030D0C6", "#370A84FF", "#3C30D0C6", "#1E0A84FF", "#2830D0C6",
         "#FFEBEBF5", "#FF98989D", "#FFFFD60A", "#FFF5F5F7", "#FF07080F"
+    },
+    { // Neon Blue
+        "#FF081030", "#FF14246B", "#FF00B8FF", "#D4030B2E", "#F0BFF1FF", "#FF00E5FF",
+        "#A000B8FF", "#A039FF14", "#5000B8FF", "#5039FF14", "#3700B8FF", "#3739FF14", "#1E00B8FF", "#1E39FF14",
+        "#FF7FD9FF", "#FF00B8FF", "#FF39FF14", "#FFE8F7FF", "#FF04060F"
+    },
+    { // Neon Red
+        "#FF2A0712", "#FF5A1226", "#FFFF1744", "#D4300008", "#F0FFC9D1", "#FFFF3D5A",
+        "#A0FF1744", "#A000B8FF", "#50FF1744", "#5000B8FF", "#37FF1744", "#3700B8FF", "#1EFF1744", "#1E00B8FF",
+        "#FFFF8FA0", "#FFFF1744", "#FF00E5FF", "#FFFFE9EC", "#FF0E0407"
+    },
+    { // Neon Green
+        "#FF04220F", "#FF0B4F27", "#FF39FF14", "#D4021A08", "#F0CCFFD6", "#FF5BFF3A",
+        "#A039FF14", "#A0FF1744", "#5039FF14", "#50FF1744", "#3739FF14", "#37FF1744", "#1E39FF14", "#1EFF1744",
+        "#FF8CFFA3", "#FF39FF14", "#FF00B8FF", "#FFE9FFEE", "#FF030D06"
     }
     };
 
