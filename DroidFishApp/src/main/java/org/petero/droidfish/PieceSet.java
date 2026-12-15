@@ -22,17 +22,21 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.AssetManager;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.BlurMaskFilter;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.RadialGradient;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.Shader;
 
 import com.caverock.androidsvg.SVG;
@@ -47,6 +51,7 @@ import java.io.InputStream;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
@@ -59,7 +64,8 @@ public class PieceSet {
     private SVG[] svgTable = new SVG[Piece.nPieceTypes];
     private Bitmap[] bitmapTable = new Bitmap[Piece.nPieceTypes];
     private Set<String> availPieceSets;
-    private String defaultPieceSet = "chesscases";
+    private String defaultPieceSet = "glass3d";
+    private final HashMap<String,byte[]> glassPng = new HashMap<>();
     private String cachedPieceSet = defaultPieceSet;
     private int cachedSquareSize = -1;
     private int cachedWhiteColor = 0xffffffff;
@@ -90,7 +96,7 @@ public class PieceSet {
         nameToPieceType.put("bp.svg", Piece.BPAWN);
 
         String[] sa = {
-                defaultPieceSet,
+                defaultPieceSet, "chesscases",
                 "alfonso", "alpha", "cburnett", "chessicons", "chessmonk",
                 "freestaunton", "kilfiger", "leipzig", "magnetic", "maya",
                 "merida", "merida_new", "metaltops", "pirat", "regular",
@@ -140,7 +146,157 @@ public class PieceSet {
         return bitmapTable[pType];
     }
 
+    private boolean isGlass3D() {
+        return "glass3d".equals(cachedPieceSet) && availPieceSets.contains(cachedPieceSet);
+    }
+
+    /** Load the pre-rendered 3D glass sprite layers (PNG) of the "glass3d" piece set. */
+    private void parseGlassData() {
+        glassPng.clear();
+        try (ZipInputStream zis = getZipStream()) {
+            ZipEntry entry;
+            while ((entry = zis.getNextEntry()) != null) {
+                if (!entry.isDirectory()) {
+                    ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                    byte[] buf = new byte[4096];
+                    int len;
+                    while ((len = zis.read(buf)) != -1)
+                        bos.write(buf, 0, len);
+                    glassPng.put(entry.getName(), bos.toByteArray());
+                }
+                zis.closeEntry();
+            }
+        } catch (IOException ex) {
+            throw new RuntimeException("Cannot read chess pieces data", ex);
+        }
+    }
+
+    private Bitmap decodeLayer(String name, int size) {
+        byte[] data = glassPng.get(name);
+        if (data == null)
+            return null;
+        Bitmap src = BitmapFactory.decodeByteArray(data, 0, data.length);
+        if (src == null || src.getWidth() == size)
+            return src;
+        Bitmap sc = Bitmap.createScaledBitmap(src, size, size, true);
+        if (sc != src)
+            src.recycle();
+        return sc;
+    }
+
+    /** Compose the layered 3D glass sprites (body, specular, rim, silhouette) using the theme colours. */
+    private void createGlassBitmaps(int sqSize) {
+        int neon = cachedGlowColor | 0xFF000000;
+        float[] hsv = new float[3];
+        Color.colorToHSV(neon, hsv);
+        int haloAlpha = Math.min(255, 0x70 + Math.round(0x90 * hsv[1]));
+        float nr = Color.red(neon), ng = Color.green(neon), nb = Color.blue(neon);
+
+        for (Map.Entry<String,Integer> e : nameToPieceType.entrySet()) {
+            String pre = e.getKey().substring(0, 2);
+            int pType = e.getValue();
+            Bitmap body = decodeLayer(pre + "_body.png", sqSize);
+            Bitmap spec = decodeLayer(pre + "_spec.png", sqSize);
+            Bitmap rim = decodeLayer(pre + "_rim.png", sqSize);
+            Bitmap sil = decodeLayer(pre + "_sil.png", sqSize);
+            if (body == null || spec == null || rim == null || sil == null) {
+                for (Bitmap b : new Bitmap[]{body, spec, rim, sil})
+                    if (b != null)
+                        b.recycle();
+                continue;
+            }
+
+            Bitmap out = Bitmap.createBitmap(sqSize, sqSize, Bitmap.Config.ARGB_8888);
+            Canvas c = new Canvas(out);
+            int[] off = new int[2];
+
+            // Cast shadow (down-right) and contact shadow under the base
+            Paint blur = new Paint(Paint.ANTI_ALIAS_FLAG);
+            blur.setMaskFilter(new BlurMaskFilter(Math.max(2f, sqSize * 0.025f), BlurMaskFilter.Blur.NORMAL));
+            Bitmap shadow = sil.extractAlpha(blur, off);
+            Paint shadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            shadowPaint.setColor(Color.BLACK);
+            shadowPaint.setAlpha(0x80);
+            c.drawBitmap(shadow, off[0] + sqSize * 0.03f, off[1] + sqSize * 0.035f, shadowPaint);
+            shadow.recycle();
+            Paint ovalPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            ovalPaint.setColor(Color.BLACK);
+            ovalPaint.setAlpha(0x70);
+            ovalPaint.setMaskFilter(new BlurMaskFilter(Math.max(2f, sqSize * 0.02f), BlurMaskFilter.Blur.NORMAL));
+            c.drawOval(new RectF(sqSize * 0.18f, sqSize * 0.85f, sqSize * 0.82f, sqSize * 0.91f), ovalPaint);
+
+            // Neon halo around the piece
+            Paint haloBlur = new Paint(Paint.ANTI_ALIAS_FLAG);
+            haloBlur.setMaskFilter(new BlurMaskFilter(Math.max(3f, sqSize * 0.045f), BlurMaskFilter.Blur.NORMAL));
+            Bitmap halo = sil.extractAlpha(haloBlur, off);
+            Paint haloPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            haloPaint.setColor(neon);
+            haloPaint.setAlpha(haloAlpha);
+            c.drawBitmap(halo, off[0], off[1], haloPaint);
+            halo.recycle();
+
+            // The glass lets the board show through: clear everything under the piece
+            Paint dstOut = new Paint();
+            dstOut.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+            c.drawBitmap(sil, 0, 0, dstOut);
+
+            // Tinted glass body
+            ColorMatrix cm = new ColorMatrix();
+            if (Piece.isWhite(pType)) {
+                int col = cachedWhiteColor;
+                float ta = (col >>> 24) / 255f;
+                float mr = Color.red(col) / 255f * 1.55f;
+                float mg = Color.green(col) / 255f * 1.55f;
+                float mb = Color.blue(col) / 255f * 1.55f;
+                float add = 0.10f * 255;
+                cm.set(new float[] {
+                        mr, 0 , 0 , 0, add + nr * 0.04f,
+                        0 , mg, 0 , 0, add + ng * 0.04f,
+                        0 , 0 , mb, 0, add + nb * 0.04f,
+                        0 , 0 , 0 , ta, 0
+                });
+            } else {
+                int col = cachedBlackColor;
+                float ta = (col >>> 24) / 255f;
+                float mr = Math.min(Color.red(col) / 255f * 3.5f, 1f);
+                float mg = Math.min(Color.green(col) / 255f * 3.5f, 1f);
+                float mb = Math.min(Color.blue(col) / 255f * 3.5f, 1f);
+                cm.set(new float[] {
+                        mr, 0 , 0 , 0, nr * 0.08f,
+                        0 , mg, 0 , 0, ng * 0.08f,
+                        0 , 0 , mb, 0, nb * 0.08f,
+                        0 , 0 , 0 , ta, 0
+                });
+            }
+            Paint bodyPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+            bodyPaint.setColorFilter(new ColorMatrixColorFilter(cm));
+            c.drawBitmap(body, 0, 0, bodyPaint);
+
+            // Neon rim light on the outer edge
+            Paint rimPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+            rimPaint.setColorFilter(new PorterDuffColorFilter(neon, PorterDuff.Mode.SRC_IN));
+            rimPaint.setAlpha(0xD8);
+            c.drawBitmap(rim, 0, 0, rimPaint);
+
+            // Specular reflections of the studio lights, added on top
+            Paint specPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+            specPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.ADD));
+            specPaint.setAlpha(0xF2);
+            c.drawBitmap(spec, 0, 0, specPaint);
+
+            body.recycle();
+            spec.recycle();
+            rim.recycle();
+            sil.recycle();
+            bitmapTable[pType] = out;
+        }
+    }
+
     private void parseSvgData() {
+        if (isGlass3D()) {
+            parseGlassData();
+            return;
+        }
         try (ZipInputStream zis = getZipStream()) {
             ZipEntry entry;
             while ((entry = zis.getNextEntry()) != null) {
@@ -266,6 +422,10 @@ public class PieceSet {
     }
 
     private void createBitmaps(int sqSize) {
+        if (isGlass3D()) {
+            createGlassBitmaps(sqSize);
+            return;
+        }
         Paint colorPaint = new Paint();
         {
             float[] f = new float[3];

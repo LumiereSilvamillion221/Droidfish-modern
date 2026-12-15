@@ -9,7 +9,7 @@ A modern **Liquid Glass** redesign of [DroidFish](https://github.com/peterosterl
 - **Typography** – [Inter](https://rsms.me/inter/) (SIL OFL 1.1) throughout, tabular numerals for clocks/evals. Inter is the closest freely redistributable match to Apple's SF Pro; SF Pro itself cannot be bundled in Android apps under Apple's license.
 - **Icons** – new SF Symbols-style thin rounded-stroke icon set with a glass pressed state.
 - **Board** – rounded glass frame; new default colour theme **Liquid Glass** (Settings → Colors → Color theme). Existing colour themes still work.
-- **Glass pieces** (Settings → Display → *Glass pieces*, on by default) – works with every piece set: glossy sheen, specular highlight, rim light and a coloured halo that follows the colour theme.
+- **Glass 3D pieces** (default piece set) – pre-rendered turned/volumetric glass pieces with studio-light reflections, thickness-based tint, cast shadows, a neon rim and a halo; the tint and glow follow the colour theme. The classic 2D sets can still get a glass overlay via Settings → *Glass pieces*.
 - **Neon themes** – *Neon Blue*, *Neon Red* and *Neon Green* (Settings → Colors → Color theme). The aurora backdrop, board, pieces and arrows are all tinted from the chosen theme.
 - Drawers float as rounded glass cards; dialogs use rounded glass with iOS-blue actions.
 

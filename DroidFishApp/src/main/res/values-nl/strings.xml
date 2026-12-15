@@ -12,7 +12,7 @@
     <string name="scroll_sensitivity_default">2</string>
     <string name="book_line_length_default">1000000</string>
     <string name="viewPieceType_default">1</string>
-    <string name="viewPieceSet_default">chesscases</string>
+    <string name="viewPieceSet_default">glass3d</string>
     <string name="autoDelay_default">5000</string>
     <string name="move_announce_type_default">off</string>
     <string name="cpu_warning">\
@@ -475,6 +475,7 @@ Als uw telefoon op batterij werkt is het aan te raden om deze instellingen te wi
         <item>2</item>
     </string-array>
     <string-array name="viewPieceSet_texts">
+        <item>Glass 3D</item>
         <item>Chess Cases</item>
         <item>Alfonso</item>
         <item>Alpha</item>
@@ -494,6 +495,7 @@ Als uw telefoon op batterij werkt is het aan te raden om deze instellingen te wi
         <item>Wikimedia</item>
     </string-array>
     <string-array name="viewPieceSet_values">
+        <item>glass3d</item>
         <item>chesscases</item>
         <item>alfonso</item>
         <item>alpha</item>
