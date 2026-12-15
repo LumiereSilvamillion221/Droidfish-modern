@@ -65,6 +65,7 @@ public class PieceSet {
     private int cachedWhiteColor = 0xffffffff;
     private int cachedBlackColor = 0xff000000;
     private boolean glassPieces = true;
+    private int cachedGlowColor = 0;
 
     /** Get singleton instance. */
     public static PieceSet instance() {
@@ -118,7 +119,10 @@ public class PieceSet {
         ColorTheme ct = ColorTheme.instance();
         int whiteColor = ct.getColor(ColorTheme.BRIGHT_PIECE);
         int blackColor = ct.getColor(ColorTheme.DARK_PIECE);
-        if (modified || whiteColor != cachedWhiteColor || blackColor != cachedBlackColor) {
+        int glowColor = ct.getColor(ColorTheme.SELECTED_SQUARE);
+        if (modified || whiteColor != cachedWhiteColor || blackColor != cachedBlackColor ||
+            glowColor != cachedGlowColor) {
+            cachedGlowColor = glowColor;
             recycleBitmaps();
             cachedWhiteColor = whiteColor;
             cachedBlackColor = blackColor;
@@ -192,10 +196,10 @@ public class PieceSet {
         pc.drawBitmap(src, 0, 0, null);
         src.recycle();
 
-        int neon = cachedWhiteColor | 0xFF000000;
+        int neon = cachedGlowColor | 0xFF000000;   // saturated accent colour of the theme
         float[] hsv = new float[3];
         Color.colorToHSV(neon, hsv);
-        int haloAlpha = 0x50 + Math.round(0xA0 * hsv[1]); // saturated colours glow harder
+        int haloAlpha = 0x60 + Math.round(0x80 * hsv[1]); // saturated colours glow harder
 
         Bitmap out = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(out);
